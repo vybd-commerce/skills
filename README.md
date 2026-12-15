@@ -28,6 +28,10 @@ When the merchant already has a site in Framer, the published site is the design
 
 Set up each merchant's Drive folder as described in [`skills/merchant-intake/drive-folder-structure.md`](skills/merchant-intake/drive-folder-structure.md), and fill in the brief from [`skills/merchant-intake/brief-template.md`](skills/merchant-intake/brief-template.md).
 
+## Shopify onboarding
+
+[`shopify-onboarding`](skills/shopify-onboarding/SKILL.md) gets a brand's products listed and ready to ship through the Shopify CLI: warehouses, shipping profile, products with weights and stock per warehouse, publishing, and a verify pass. One data file per brand, same steps for every brand. It runs on its own, outside the storefront pipeline.
+
 ## Install
 
 Copy or symlink the skill folders into your agent's skills directory, for example `~/.claude/skills/`:

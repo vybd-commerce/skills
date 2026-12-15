@@ -1,0 +1,42 @@
+{
+  "brand": "Sample Brand",
+  "store": "vybd-onboarding-test.myshopify.com",
+  "weight_unit": "GRAMS",
+  "warehouses": [
+    {
+      "name": "East Warehouse",
+      "address": { "address1": "100 Main St", "city": "Newark", "provinceCode": "NJ", "zip": "07102", "countryCode": "US" }
+    },
+    {
+      "name": "West Warehouse",
+      "address": { "address1": "200 Market St", "city": "Reno", "provinceCode": "NV", "zip": "89501", "countryCode": "US" }
+    }
+  ],
+  "products": [
+    {
+      "handle": "sample-cotton-tee",
+      "title": "Sample Cotton Tee",
+      "description": "A plain cotton t-shirt used to test onboarding.",
+      "vendor": "Sample Brand",
+      "product_type": "T-Shirt",
+      "images": ["https://picsum.photos/id/21/800/800.jpg"],
+      "options": ["Size"],
+      "variants": [
+        { "sku": "SB-TEE-M", "price": "25.00", "weight": 180, "options": { "Size": "M" }, "stock": { "East Warehouse": 20, "West Warehouse": 10 } },
+        { "sku": "SB-TEE-L", "price": "25.00", "weight": 200, "options": { "Size": "L" }, "stock": { "East Warehouse": 15, "West Warehouse": 5 } }
+      ]
+    },
+    {
+      "handle": "sample-canvas-tote",
+      "title": "Sample Canvas Tote",
+      "description": "A canvas tote bag used to test onboarding.",
+      "vendor": "Sample Brand",
+      "product_type": "Bag",
+      "images": [],
+      "options": [],
+      "variants": [
+        { "sku": "SB-TOTE", "price": "18.00", "weight": 350, "stock": { "East Warehouse": 40 } }
+      ]
+    }
+  ]
+}

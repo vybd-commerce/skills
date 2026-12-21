@@ -28,6 +28,10 @@ When the merchant already has a site in Framer, the published site is the design
 
 Set up each merchant's Drive folder as described in [`skills/merchant-intake/drive-folder-structure.md`](skills/merchant-intake/drive-folder-structure.md), and fill in the brief from [`skills/merchant-intake/brief-template.md`](skills/merchant-intake/brief-template.md).
 
+## Writing specs
+
+[`write-spec`](skills/write-spec/SKILL.md) turns a rough idea or a thin issue into a GitHub task issue: Goal, Where, Decisions, Done when and Out of scope. It reads the code first, asks at most three questions, and creates the issue only after approval. It works in any repo and runs on its own, outside the storefront pipeline.
+
 ## Install
 
 Copy or symlink the skill folders into your agent's skills directory, for example `~/.claude/skills/`:

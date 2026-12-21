@@ -1,0 +1,105 @@
+{
+  "skill_name": "write-spec",
+  "queries": [
+    {
+      "id": 1,
+      "query": "Turn this into a ticket: owners should be able to remove a member from a brand.",
+      "should_trigger": true
+    },
+    {
+      "id": 2,
+      "query": "Write a spec for adding CSV export to the orders page.",
+      "should_trigger": true
+    },
+    {
+      "id": 3,
+      "query": "Can you write up a GitHub issue for the bug where a saved change comes back as an error over MCP?",
+      "should_trigger": true
+    },
+    {
+      "id": 4,
+      "query": "The Done when list on issue 30 is too thin. Can you flesh it out?",
+      "should_trigger": true
+    },
+    {
+      "id": 5,
+      "query": "I need acceptance criteria for the readiness check task.",
+      "should_trigger": true
+    },
+    {
+      "id": 6,
+      "query": "Draft a task for the board: a products table and the tools to edit it.",
+      "should_trigger": true
+    },
+    {
+      "id": 7,
+      "query": "Help me scope this into something an engineer can pick up: a weekly digest email for owners.",
+      "should_trigger": true
+    },
+    {
+      "id": 8,
+      "query": "This ticket is vague. Make it testable.",
+      "should_trigger": true
+    },
+    {
+      "id": 9,
+      "query": "Write a task description for supporting read-only OAuth scopes.",
+      "should_trigger": true
+    },
+    {
+      "id": 10,
+      "query": "Before I build the waitlist page, write down what done looks like.",
+      "should_trigger": true
+    },
+    {
+      "id": 11,
+      "query": "Implement issue 30.",
+      "should_trigger": false
+    },
+    {
+      "id": 12,
+      "query": "Review this pull request for bugs.",
+      "should_trigger": false
+    },
+    {
+      "id": 13,
+      "query": "Write the OpenAPI spec for the orders endpoint.",
+      "should_trigger": false
+    },
+    {
+      "id": 14,
+      "query": "Summarise the open issues on this repo.",
+      "should_trigger": false
+    },
+    {
+      "id": 15,
+      "query": "Write a commit message for my staged changes.",
+      "should_trigger": false
+    },
+    {
+      "id": 16,
+      "query": "Fix the failing test in tests/mcp.test.ts.",
+      "should_trigger": false
+    },
+    {
+      "id": 17,
+      "query": "Read the merchant's Drive folder and write their brief.",
+      "should_trigger": false
+    },
+    {
+      "id": 18,
+      "query": "What does the JSON Schema spec say about nullable fields?",
+      "should_trigger": false
+    },
+    {
+      "id": 19,
+      "query": "Write a design doc comparing Kafka and SQS for our event bus.",
+      "should_trigger": false
+    },
+    {
+      "id": 20,
+      "query": "Close issue 12 and label it wontfix.",
+      "should_trigger": false
+    }
+  ]
+}

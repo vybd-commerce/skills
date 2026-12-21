@@ -1,0 +1,136 @@
+{
+  "skill_name": "write-spec",
+  "evals": [
+    {
+      "id": 1,
+      "name": "customer-research",
+      "repo": "vybd-commerce/vybd-agent",
+      "commit": "2b8364f8f59fabd0b067a38064ceeb65b4998c2a",
+      "prompt": "R5 · Customer research job type. Who buys, why, and what they would pay. Should use the share-page feedback we already collect, and propose brief edits.",
+      "source": "pull request 76",
+      "built_from": true,
+      "expected_output": "One task issue in the write-spec shape that settles the points below.",
+      "assertions": [
+        "Visitor comments are treated as untrusted text: they can't give instructions to the model or to the founder's own agent.",
+        "One visitor submitting many times counts once.",
+        "Access is checked before feedback is returned.",
+        "Brief edits are only those the research proposes; a raw visitor quote never becomes brief text.",
+        "The currency of the willingness-to-pay range is decided.",
+        "Missing price values are rejected, not saved as 0.",
+        "Feedback is fixed when the job is approved, so the task doesn't change mid-run."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "remove-leave-transfer",
+      "repo": "vybd-commerce/vybd-agent",
+      "commit": "c28eacd51e8aaeb2a826d57c2c8827eabaf4f17a",
+      "prompt": "C5 · Remove member, leave brand, transfer ownership. Members can be invited but never removed.",
+      "source": "pull request 77",
+      "built_from": true,
+      "expected_output": "One task issue in the write-spec shape that settles the points below.",
+      "assertions": [
+        "The Brand Builder also stores the owner, so transfer needs work in that repo too.",
+        "A slow or unavailable Builder doesn't freeze the brand for the rest of the team.",
+        "If the Builder rejects the transfer, the brand isn't stuck: the owner can retry or choose someone else.",
+        "If the outcome is unknown (a timeout), retrying is safe.",
+        "Access ends for open sessions and connected agents, and only for that brand.",
+        "The owner can't leave without transferring first.",
+        "What happens to outstanding invite links is decided."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "products",
+      "repo": "vybd-commerce/vybd-agent",
+      "commit": "3120e9c76aa1ce9d6ea6345e020f442e534503af",
+      "prompt": "S1 · Products: table and tools. Supply chain work needs a product definition, which does not exist as data today. Find-suppliers jobs should use it.",
+      "source": "pull request 80",
+      "built_from": true,
+      "expected_output": "One task issue in the write-spec shape that settles the points below.",
+      "assertions": [
+        "Who may create, change and remove products is decided.",
+        "A member removed while saving can't complete the write.",
+        "Currency and precision of money fields are decided.",
+        "Malformed numbers such as \"4,50\" are rejected, not reinterpreted.",
+        "The rule for duplicate product names is decided.",
+        "A supplier quote uses only the details of the products it is for.",
+        "Explicit values on a quote win over saved product values, with no contradiction shown.",
+        "What happens to an existing quote when its products change is decided."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "agent-drafts",
+      "repo": "vybd-commerce/vybd-agent",
+      "commit": "92e713780fb10dfa30b6bd7d3783f87fa49c88d8",
+      "prompt": "R9 · Save agent drafts for hybrid jobs. A hybrid job's agent draft is dropped today. Store it and prefill the operator's delivery form.",
+      "source": "pull request 79",
+      "built_from": false,
+      "expected_output": "One task issue in the write-spec shape that settles the points below.",
+      "assertions": [
+        "Founders never see the unreviewed draft, on the web or through their agent.",
+        "Approving a hybrid job really starts the agent.",
+        "A draft that arrives while the operator has the form open doesn't lose what they typed.",
+        "A draft that finishes after the job was delivered, cancelled or failed is ignored.",
+        "A field the operator clears is left out, not saved as 0 or as the draft's value.",
+        "Operators can tell whether a draft is still coming or ready.",
+        "When a result already exists, whether it or the draft fills the form is decided."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "oauth-scopes",
+      "repo": "vybd-commerce/vybd-agent",
+      "commit": "56e720aa2af61513fa0035d7acb3bb9581437c16",
+      "prompt": "A2 · OAuth scopes instead of one all-access scope. Today there is a single scope 'vybd'. Contributors' agents will need gig access without brand access, and users should be able to grant read-only.",
+      "source": "pull request 71",
+      "built_from": false,
+      "expected_output": "One task issue in the write-spec shape that settles the points below.",
+      "assertions": [
+        "Only old all-access tokens keep full access; an unknown stored scope gives none.",
+        "Refreshing can't add access: a scope outside the original grant is refused.",
+        "A failed refresh (expired, wrong client) doesn't break the real client's token.",
+        "The person can untick permissions on the consent screen.",
+        "Unticking everything is handled.",
+        "The scope is checked when a tool is called, not only hidden from the list.",
+        "Agents are told only about tools they can use, and a refusal says something the person can act on.",
+        "What an app gets when it asks for no scope is decided."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "readiness",
+      "repo": "vybd-commerce/vybd-agent",
+      "commit": "b15302f89fa5af4fc15309db096acfc1ac682e06",
+      "prompt": "S2 · Readiness rules and get_readiness tool. Define when a brand is ready for Vybd to take over supply chain: usable brief, positioning accepted, customer research done, at least one product with targets, market snapshot delivered.",
+      "source": "pull request 85",
+      "built_from": false,
+      "expected_output": "One task issue in the write-spec shape that settles the points below.",
+      "assertions": [
+        "When the Brand Builder can't be reached, readiness is judged on the last synced brief; an unreachable service doesn't make a ready brand read \"not ready\".",
+        "In that case the result says the brief may be out of date.",
+        "Readiness and get_brand_brief agree on whether the same brief is usable.",
+        "Every next action is one the reader can take, and names who does it and where.",
+        "The tool returns a short status line for the activity row and chat."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "bug-saved-but-error",
+      "repo": "vybd-commerce/vybd-agent",
+      "commit": "b15302f89fa5af4fc15309db096acfc1ac682e06",
+      "prompt": "Bug report from a teammate: \"Over MCP, an agent sometimes gets an error back for a tool call whose change was actually saved, then it retries and we end up with a duplicate. I've seen it when someone's membership changed around the same time.\"",
+      "source": "issue 81",
+      "built_from": false,
+      "expected_output": "One task issue in the write-spec shape that settles the points below.",
+      "assertions": [
+        "States what happens now: a change over MCP is saved and the agent still receives an error.",
+        "Gives the condition that causes it: access fails to verify between the write and the reply.",
+        "States what should happen: the agent gets an unambiguous \"saved\" result, without brand data going to someone who lost access.",
+        "Separates \"couldn't check access\" from \"access was removed\".",
+        "A check that removing the member mid-call leaves one saved change and no duplicate."
+      ]
+    }
+  ]
+}
